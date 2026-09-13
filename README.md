@@ -31,7 +31,17 @@ La question du projet est simple : est-ce qu'injecter de la connaissance biologi
 > Contrôle : sur 100 panels aléatoires de 51 gènes, aucun n'atteint la performance
 > relative du panel biologique (percentile 100, p empirique = 0,0099).
 
+<p align="center"><img src="figures/fig_headline.png" alt="AUC externe moyenne : Guided 0,643 contre Blind 0,481, ecart +0,161" width="440"></p>
+
 Message scientifique : la connaissance biologique n'améliore pas la discrimination *dans* le domaine d'entraînement, mais améliore la **transférabilité externe**, de façon **dépendante du modèle** : elle profite aux modèles **linéaires régularisés** et au modèle de fondation **TabPFN** (6/6 cohortes), pas aux **ensembles d'arbres**. L'avantage vient du **choix des variables**, pas d'une modification de la fonction de perte.
+
+Le contrôle central : sur 100 panels de 51 gènes tirés au hasard, aucun n'atteint le panel biologique.
+
+<p align="center"><img src="figures/fig_random.png" alt="Distribution des 100 panels aleatoires ; le panel biologique (+0,162) est au-dela de tous" width="620"></p>
+
+L'avantage n'est pas uniforme d'une cohorte à l'autre, et les échecs (Liu, Riaz) sont montrés, pas cachés.
+
+<p align="center"><img src="figures/fig_percohort.png" alt="AUC par cohorte, panel guide contre panel aveugle" width="640"></p>
 
 ## Le simulateur
 
