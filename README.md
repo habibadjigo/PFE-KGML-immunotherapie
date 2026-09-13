@@ -1,6 +1,6 @@
-# KGML — Prédire la réponse à l'immunothérapie par Knowledge-Guided Machine Learning
+# KGML : Prédire la réponse à l'immunothérapie par Knowledge-Guided Machine Learning
 
-**Un panel de 51 gènes choisi sur la biologie généralise mieux, en transfert externe, qu'un panel choisi par les seules données — démontré par une expérience contrôlée Blind vs Guided sur 6 cohortes indépendantes.**
+**Un panel de 51 gènes choisi sur la biologie généralise mieux, en transfert externe, qu'un panel choisi par les seules données, démontré par une expérience contrôlée Blind vs Guided sur 6 cohortes indépendantes.**
 
 Habiba Djigo · AIVANCITY, Programme Grande École · Encadrante : Anuradha Kar · 2026
 
@@ -10,13 +10,13 @@ Habiba Djigo · AIVANCITY, Programme Grande École · Encadrante : Anuradha Kar 
 
 ## Aperçu
 
-La question du projet est simple : est-ce qu'injecter de la connaissance biologique dans un modèle de prédiction de réponse à l'immunothérapie apporte quelque chose, une fois les effets confondants contrôlés ? Pour y répondre, deux modèles strictement identiques sont comparés — même algorithme, même réglage, même protocole — et ne différent que sur **un seul point** : le choix des 51 gènes. Le premier (Guided) les choisit à partir de cinq signatures immunitaires connues ; le second (Blind) les choisit par sélection statistique supervisée. Les deux sont entraînés sur une cohorte (IMvigor210), figés, puis appliqués à six cohortes externes jamais vues (508 patients, 4 cancers).
+La question du projet est simple : est-ce qu'injecter de la connaissance biologique dans un modèle de prédiction de réponse à l'immunothérapie apporte quelque chose, une fois les effets confondants contrôlés ? Pour y répondre, deux modèles strictement identiques sont comparés (même algorithme, même réglage, même protocole) et ne diffèrent que sur **un seul point** : le choix des 51 gènes. Le premier (Guided) les choisit à partir de cinq signatures immunitaires connues ; le second (Blind) les choisit par sélection statistique supervisée. Les deux sont entraînés sur une cohorte (IMvigor210), figés, puis appliqués à six cohortes externes jamais vues (508 patients, 4 cancers).
 
 ## Ce qui distingue ce projet
 
-1. **Une comparaison contrôlée, pas une démonstration.** Blind et Guided ne différent que par le choix des variables ; tout le reste est identique. L'écart mesuré est donc attribuable à ce seul choix.
+1. **Une comparaison contrôlée.** Blind et Guided ne diffèrent que par le choix des variables ; tout le reste est identique. L'écart mesuré est donc attribuable à ce seul choix.
 2. **Validation externe réelle.** Le modèle est gelé avant de voir la moindre cohorte externe. La performance rapportée est celle du transfert, pas de la validation croisée interne.
-3. **Résultats négatifs assumés.** Le panel guidé n'est pas gagnant partout : sur deux cohortes (Liu, Riaz) il reste au niveau du hasard, et le score n'est pas calibré pour un usage clinique. Ces limites sont montrées, pas cachées.
+3. **Résultats négatifs assumés.** Le panel guidé n'est pas gagnant partout : sur deux cohortes (Liu, Riaz) il reste au niveau du hasard, et le score n'est pas calibré pour un usage clinique. Ces limites sont documentées dans le mémoire.
 4. **Interprétabilité exacte.** Pour chaque patient, la contribution de chaque gène au score est la décomposition exacte du modèle linéaire, pas une approximation.
 5. **Un simulateur pour voir l'usage.** Une interface autonome met en scène le modèle sur de vrais patients externes : score, profil biologique, gènes moteurs, puis comparaison à la réponse réellement observée.
 
@@ -39,13 +39,13 @@ Le contrôle central : sur 100 panels de 51 gènes tirés au hasard, aucun n'att
 
 <p align="center"><img src="figures/fig_random.png" alt="Distribution des 100 panels aleatoires ; le panel biologique (+0,162) est au-dela de tous" width="620"></p>
 
-L'avantage n'est pas uniforme d'une cohorte à l'autre, et les échecs (Liu, Riaz) sont montrés, pas cachés.
+Le gain varie selon les cohortes. Sur Liu et Riaz, le panel guidé n'atteint pas 0,50 d'AUC.
 
 <p align="center"><img src="figures/fig_percohort.png" alt="AUC par cohorte, panel guide contre panel aveugle" width="640"></p>
 
 ## Le simulateur
 
-`interface/Simulateur_KGML.html` s'ouvre par un simple double-clic, sans serveur ni installation. On choisit un patient d'une cohorte externe, on lance l'analyse, et le modèle guidé gelé affiche un score, le profil des cinq axes immunitaires, les gènes qui ont orienté le score, puis — sur demande — la réponse réellement observée. Le script `interface/construire_simulateur.py` régénère la page à partir du modèle gelé : tout est pré-calculé en Python, la page ne fait qu'afficher. C'est un prototype de recherche, non destiné à un usage clinique.
+`interface/Simulateur_KGML.html` s'ouvre par un simple double-clic, sans serveur ni installation. On choisit un patient d'une cohorte externe, on lance l'analyse, et le modèle guidé gelé affiche un score, le profil des cinq axes immunitaires, les gènes qui ont orienté le score, puis, sur demande, la réponse réellement observée. Le script `interface/construire_simulateur.py` régénère la page à partir du modèle gelé : tout est pré-calculé en Python, la page ne fait qu'afficher. C'est un prototype de recherche, non destiné à un usage clinique.
 
 ## Architecture du dépôt
 
