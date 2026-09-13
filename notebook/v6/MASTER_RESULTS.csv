@@ -1,0 +1,77 @@
+hypothesis_id,statut,dataset,n,model,blind,guided,auc_blind,auc_guided,delta,ci95,p,q,seed,note
+H1,confirmatoire,IMvigor210 CV imbriquee,238,LogReg,SelectKBest imbrique,panel 51 genes,0.61,0.69,0.08,[-0.013;+0.174],0.09,,42,aucun significatif
+H1,confirmatoire,IMvigor210 CV imbriquee,238,ElasticNet,SelectKBest imbrique,panel 51 genes,0.614,0.701,0.086,[-0.004;+0.179],0.064,,42,aucun significatif
+H1,confirmatoire,IMvigor210 CV imbriquee,238,RandomForest,SelectKBest imbrique,panel 51 genes,0.608,0.699,0.091,[-0.002;+0.180],0.054,,42,aucun significatif
+H1,confirmatoire,IMvigor210 CV imbriquee,238,MLP,SelectKBest imbrique,panel 51 genes,0.594,0.65,0.057,[-0.039;+0.158],0.2713,,42,aucun significatif
+H1,confirmatoire,IMvigor210 CV imbriquee,238,SignatureNet,SelectKBest imbrique,panel 51 genes,0.595,0.647,0.052,[-0.045;+0.152],0.2833,,42,aucun significatif
+H1,confirmatoire,IMvigor210 CV imbriquee,238,XGBoost,SelectKBest imbrique,panel 51 genes,0.609,0.644,0.035,[-0.063;+0.136],0.4907,,42,aucun significatif
+H1,confirmatoire,IMvigor210 held-out,60,LogReg,SelectKBest train,panel 51 genes,0.748,0.748,0.0,[-0.146;+0.141],1.003,,42,puissance 17%
+H1,confirmatoire,IMvigor210 held-out,60,ElasticNet,SelectKBest train,panel 51 genes,0.761,0.758,-0.003,[-0.166;+0.156],0.961,,42,puissance 17%
+H1,confirmatoire,IMvigor210 held-out,60,RandomForest,SelectKBest train,panel 51 genes,0.77,0.644,-0.126,[-0.321;+0.066],0.211,,42,puissance 17%
+H1,confirmatoire,IMvigor210 held-out,60,MLP,SelectKBest train,panel 51 genes,0.615,0.602,-0.012,[-0.189;+0.161],0.896,,42,puissance 17%
+H1,confirmatoire,IMvigor210 held-out,60,XGBoost,SelectKBest train,panel 51 genes,0.612,0.618,0.006,[-0.208;+0.196],0.964,,42,puissance 17%
+H1,confirmatoire,6 cohortes externes,508,ElasticNet,SelectKBest train,panel 51 genes,,,0.149,[+0.035;+0.264],0.0106,0.0372,42,"I2=66%, 5/6 cohortes positives"
+H1,confirmatoire,6 cohortes externes,508,LogReg,SelectKBest train,panel 51 genes,,,0.138,[+0.022;+0.255],0.0201,0.0469,42,"I2=68%, 5/6 cohortes positives"
+H1,confirmatoire,6 cohortes externes,508,SignatureNet,SelectKBest train,panel 51 genes,,,0.124,[+0.047;+0.201],0.0017,0.0116,42,"I2=12%, 6/6 cohortes positives"
+H1,confirmatoire,6 cohortes externes,508,TabPFN,SelectKBest train,panel 51 genes,,,0.084,[-0.032;+0.200],0.1544,0.2162,42,"I2=67%, 5/6 cohortes positives"
+H1,confirmatoire,6 cohortes externes,508,RandomForest,SelectKBest train,panel 51 genes,,,0.072,[-0.014;+0.159],0.1013,0.1772,42,"I2=17%, 4/6 cohortes positives"
+H1,confirmatoire,6 cohortes externes,508,XGBoost,SelectKBest train,panel 51 genes,,,0.017,[-0.126;+0.159],0.817,0.817,42,"I2=69%, 3/6 cohortes positives"
+H1,confirmatoire,6 cohortes externes,508,MLP,SelectKBest train,panel 51 genes,,,-0.023,[-0.132;+0.085],0.672,0.784,42,"I2=51%, 3/6 cohortes positives"
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Guide vs aveugle,0.468,0.632,0.166,[+0.056;+0.276],0.0031,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Random-51 #1 vs aveugle,0.468,0.582,0.105,[+0.035;+0.175],0.0034,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Random-51 #2 vs aveugle,0.468,0.502,0.068,[-0.007;+0.142],0.0748,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Random-51 #3 vs aveugle,0.468,0.525,0.077,[+0.002;+0.152],0.0448,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Random-51 #4 vs aveugle,0.468,0.509,0.048,[-0.022;+0.119],0.1813,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Random-51 #5 vs aveugle,0.468,0.506,0.033,[-0.043;+0.110],0.3942,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Prior vrai (lam=1),,0.584,0.115,[+0.008;+0.221],0.0348,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Prior permute #1,,0.512,0.06,[-0.014;+0.133],0.1122,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Prior permute #2,,0.564,0.077,[+0.008;+0.147],0.0298,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Prior permute #3,,0.559,0.094,[+0.009;+0.180],0.0308,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Prior permute #4,,0.519,0.055,[-0.047;+0.156],0.2901,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Prior permute #5,,0.378,-0.071,[-0.182;+0.039],0.2064,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Prior nul (shrinkage seul),,0.666,0.19,[+0.083;+0.298],0.0005,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Masque vrai,,0.526,0.044,[-0.058;+0.146],0.3996,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Masque aleatoire #1,,0.502,0.072,[-0.002;+0.146],0.0577,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Masque aleatoire #2,,0.571,0.095,[-0.032;+0.221],0.1429,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Masque aleatoire #3,,0.53,0.072,[-0.004;+0.148],0.0627,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Masque aleatoire #4,,0.499,0.034,[-0.078;+0.145],0.5522,,42,controle : la biologie fait-elle mieux que le hasard ?
+H1-controle,controle negatif,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,Masque aleatoire #5,,0.386,-0.074,[-0.194;+0.045],0.2233,,42,controle : la biologie fait-elle mieux que le hasard ?
+H2,confirmatoire,6 cohortes externes,50,LogReg C=0.03,SelectKBest sur sous-echantillon,panel 51 genes,0.504,0.532,0.028,,,,42,"5 reechantillonnages, ecart-type guide 0.042"
+H2,confirmatoire,6 cohortes externes,75,LogReg C=0.03,SelectKBest sur sous-echantillon,panel 51 genes,0.518,0.542,0.024,,,,42,"5 reechantillonnages, ecart-type guide 0.065"
+H2,confirmatoire,6 cohortes externes,100,LogReg C=0.03,SelectKBest sur sous-echantillon,panel 51 genes,0.504,0.616,0.112,,,,42,"5 reechantillonnages, ecart-type guide 0.053"
+H2,confirmatoire,6 cohortes externes,150,LogReg C=0.03,SelectKBest sur sous-echantillon,panel 51 genes,0.52,0.58,0.06,,,,42,"5 reechantillonnages, ecart-type guide 0.054"
+H2,confirmatoire,6 cohortes externes,200,LogReg C=0.03,SelectKBest sur sous-echantillon,panel 51 genes,0.491,0.648,0.157,,,,42,"5 reechantillonnages, ecart-type guide 0.015"
+H2,confirmatoire,6 cohortes externes,238,LogReg C=0.03,SelectKBest sur sous-echantillon,panel 51 genes,0.468,0.632,0.164,,,,42,"5 reechantillonnages, ecart-type guide 0.000"
+H4,confirmatoire,6 cohortes externes,508,Aveugle + LogReg (reference),SelectKBest train,voir variante,,0.468,,,,,42,AUC min 0.364 max 0.564
+H4,confirmatoire,6 cohortes externes,508,Features guidees + LogReg,SelectKBest train,voir variante,,0.632,,,,,42,AUC min 0.418 max 0.818
+H4,confirmatoire,6 cohortes externes,508,"Masque seul, signes libres",SelectKBest train,voir variante,,0.54,,,,,42,AUC min 0.374 max 0.727
+H4,confirmatoire,6 cohortes externes,508,Masque + contraintes de signe,SelectKBest train,voir variante,,0.526,,,,,42,AUC min 0.369 max 0.697
+H4,confirmatoire,6 cohortes externes,508,Reseau dense comparable,SelectKBest train,voir variante,,0.58,,,,,42,AUC min 0.461 max 0.768
+H4,exploratoire,6 cohortes externes,508,N1 · variables,"panel aveugle, modele lineaire torch",panel guide (51 genes),,0.56,0.096,[-0.006;+0.197],0.0649,0.0724,42,NIVEAUX NON IMBRIQUES — chaque niveau = N1 + un seul mecanisme
+H4,exploratoire,6 cohortes externes,508,N2 · perte,"panel aveugle, modele lineaire torch",+ penalite directionnelle,,0.578,0.117,[+0.029;+0.205],0.0093,0.0279,42,NIVEAUX NON IMBRIQUES — chaque niveau = N1 + un seul mecanisme
+H4,exploratoire,6 cohortes externes,508,N3 · architecture,"panel aveugle, modele lineaire torch",+ masque gene->signature,,0.619,0.14,[+0.053;+0.226],0.0015,0.0092,42,NIVEAUX NON IMBRIQUES — chaque niveau = N1 + un seul mecanisme
+H4,exploratoire,6 cohortes externes,508,N4 · regularisation,"panel aveugle, modele lineaire torch",+ attraction vers le prior,,0.639,0.166,[+0.032;+0.300],0.0149,0.0298,42,NIVEAUX NON IMBRIQUES — chaque niveau = N1 + un seul mecanisme
+H4,exploratoire,6 cohortes externes,508,N5 · hybride,"panel aveugle, modele lineaire torch",+ score biologique explicite,,0.56,0.096,[-0.006;+0.197],0.064,0.0724,42,NIVEAUX NON IMBRIQUES — chaque niveau = N1 + un seul mecanisme
+H4,exploratoire,6 cohortes externes,508,N6 · initialisation,"panel aveugle, modele lineaire torch",poids initialises au prior,,0.557,0.093,[-0.008;+0.195],0.0724,0.0724,42,NIVEAUX NON IMBRIQUES — chaque niveau = N1 + un seul mecanisme
+H5,exploratoire,6 cohortes externes,508,LogReg C=0.001,SelectKBest train,panel 51 genes,,,0.171,[+0.067;+0.276],0.0012,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,LogReg C=0.003,SelectKBest train,panel 51 genes,,,0.167,[+0.061;+0.273],0.002,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,LogReg C=0.01,SelectKBest train,panel 51 genes,,,0.152,[+0.041;+0.264],0.0073,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,LogReg C=0.03,SelectKBest train,panel 51 genes,,,0.137,[+0.019;+0.254],0.0225,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,LogReg C=0.1,SelectKBest train,panel 51 genes,,,0.115,[-0.004;+0.234],0.0584,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,LogReg C=0.3,SelectKBest train,panel 51 genes,,,0.1,[-0.012;+0.213],0.0796,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,LogReg C=1.0,SelectKBest train,panel 51 genes,,,0.096,[-0.010;+0.202],0.0749,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,LogReg C=3.0,SelectKBest train,panel 51 genes,,,0.093,[-0.003;+0.190],0.0572,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,LogReg C=10.0,SelectKBest train,panel 51 genes,,,0.092,[-0.002;+0.187],0.0554,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,MLP h=2,SelectKBest train,panel 51 genes,,,0.067,[-0.036;+0.170],0.2038,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,MLP h=4,SelectKBest train,panel 51 genes,,,0.106,[+0.031;+0.180],0.0054,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,MLP h=8,SelectKBest train,panel 51 genes,,,0.071,[-0.042;+0.185],0.2191,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,MLP h=16,SelectKBest train,panel 51 genes,,,-0.026,[-0.136;+0.085],0.6469,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,MLP h=32,SelectKBest train,panel 51 genes,,,-0.027,[-0.131;+0.076],0.6063,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,MLP h=64,SelectKBest train,panel 51 genes,,,0.02,[-0.074;+0.115],0.671,,42,"capacite du modele, PAS force du prior"
+H5,exploratoire,6 cohortes externes,508,MLP h=128,SelectKBest train,panel 51 genes,,,0.008,[-0.080;+0.096],0.8599,,42,"capacite du modele, PAS force du prior"
+H6,exploratoire,Riaz TOUS,49,LogReg,SelectKBest train,panel 51 genes,0.564,0.346,-0.218,[-0.433;+0.014],0.064,,42,hypothese du pretraitement refutee
+H6,exploratoire,Riaz NIV3-NAIVE,23,LogReg,SelectKBest train,panel 51 genes,0.657,0.363,-0.294,[-0.578;+0.020],0.067,,42,hypothese du pretraitement refutee
+H6,exploratoire,Riaz NIV3-PROG,26,LogReg,SelectKBest train,panel 51 genes,0.386,0.341,-0.045,[-0.403;+0.261],0.8749,,42,hypothese du pretraitement refutee
+H6,exploratoire,Riaz TOUS,49,ElasticNet,SelectKBest train,panel 51 genes,0.628,0.382,-0.246,[-0.503;+0.011],0.059,,42,hypothese du pretraitement refutee
+H6,exploratoire,Riaz NIV3-NAIVE,23,ElasticNet,SelectKBest train,panel 51 genes,0.627,0.431,-0.196,[-0.522;+0.167],0.28,,42,hypothese du pretraitement refutee
+H6,exploratoire,Riaz NIV3-PROG,26,ElasticNet,SelectKBest train,panel 51 genes,0.58,0.352,-0.227,[-0.800;+0.189],0.3875,,42,hypothese du pretraitement refutee

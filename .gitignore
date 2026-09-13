@@ -1,0 +1,15 @@
+# Donnees brutes des cohortes (jeux publies par d'autres equipes).
+# Gardees en local, non publiees sur GitHub. Sources : data/README_donnees.md
+data/raw/
+
+# Caches et fichiers temporaires
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.DS_Store
+.Rhistory
+.RData
+
+# Archives de livraison
+*.zip

@@ -1,0 +1,31 @@
+PROJET KGML — Prédire la réponse à l'immunothérapie (Blind vs Guided)
+Habiba Djigo — AIVANCITY — 2026
+
+CE QU'IL Y A DEDANS
+  notebook/KGML_Blind_vs_Guided.ipynb  ← LE notebook principal, de A à Z
+                                         (EDA, entraînement, transfert, méta,
+                                          contrôles, SHAP, LIME, diagnostics)
+  notebook/TabPFN_6cohortes_Colab.ipynb ← la partie TabPFN (nécessite un GPU)
+  scripts/     pipeline et audits (Python)
+  results/     67 CSV gelés = la source de tous les chiffres du mémoire
+  data/raw/    les 6 cohortes publiques (données d'entrée)
+  model/       modèle sauvegardé et listes de gènes
+  interface/   tableau de bord + API
+  figures/     figures du mémoire
+  requirements.txt
+
+POUR TOUT RELANCER — GOOGLE COLAB (le plus simple)
+  1. Ouvre notebook/KGML_Blind_vs_Guided.ipynb dans Colab.
+  2. Dans le panneau Fichiers (à gauche), uploade ce zip.
+  3. Exécution -> Tout exécuter. La 1re cellule décompresse le projet toute seule
+     (elle marche quel que soit le nom du zip).
+  4. Pour TabPFN : Exécution -> GPU, puis ouvre TabPFN_6cohortes_Colab.ipynb.
+
+POUR TOUT RELANCER — EN LOCAL
+  1. Décompresse le zip -> dossier Projet_KGML/
+  2. cd Projet_KGML
+  3. pip install -r requirements.txt
+  4. jupyter lab  (puis ouvre notebook/KGML_Blind_vs_Guided.ipynb)
+
+Tous les chiffres proviennent des CSV gelés de results/ : le notebook les reproduit,
+il ne les invente pas.

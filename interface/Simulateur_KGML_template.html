@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KGML — Immunotherapy Response Explorer</title>
+<style>
+  :root{
+    --ink:#26303a; --muted:#7b8792; --bg:#e9ebee; --card:#ffffff; --panel:#f2f3f5;
+    --line:#e4e7ea; --navy:#1d2836; --teal:#2f7d7d; --terra:#c67f6b;
+    --pos:#5f9e7f; --neg:#c15f66; --warnbg:#fbeee8; --warntext:#b06341;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;
+    font-family:"Segoe UI",Roboto,-apple-system,Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:18px 18px 40px}
+
+  /* header banner */
+  .banner{display:flex;align-items:center;gap:14px;border-radius:16px;padding:18px 22px;
+    background:linear-gradient(100deg,#1f2d45 0%,#33566a 55%,#4b7c86 100%);color:#fff;position:relative;overflow:hidden}
+  .banner .ico{width:40px;height:40px;border-radius:11px;background:var(--terra);
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .banner h1{margin:0;font-size:18px;font-weight:600;letter-spacing:.2px}
+  .banner .sub{margin:2px 0 0;font-size:12.5px;color:#cdd8de}
+  .pill{margin-left:auto;border:1px solid rgba(255,255,255,.45);color:#eef4f6;font-size:12px;
+    padding:6px 14px;border-radius:20px;white-space:nowrap;position:relative;z-index:2}
+  .banner .dots{position:absolute;right:170px;top:0;bottom:0;width:200px;opacity:.5;
+    background-image:radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1.4px);background-size:16px 16px}
+
+  /* layout */
+  .layout{display:grid;grid-template-columns:236px 1fr;gap:16px;margin-top:16px;align-items:start}
+  @media(max-width:720px){.layout{grid-template-columns:1fr}}
+  @media(max-width:560px){.banner{flex-wrap:wrap}.banner .dots{display:none}.pill{margin-left:52px;margin-top:4px}}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .box h2{margin:0 0 12px;font-size:14px;font-weight:600}
+
+  label.fld{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+  select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;background:#fff;color:var(--ink)}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;margin-top:2px}
+  .kv .k{color:var(--muted)} .kv .v{font-weight:600}
+  .kv .v.teal{color:var(--teal)}
+  .btn-dark{margin-top:14px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;
+    padding:11px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn-dark:disabled{background:#aab2ba;cursor:default}
+  .shield{display:flex;gap:8px;align-items:flex-start;margin:12px 2px 0;font-size:11.5px;color:var(--muted)}
+  .shield svg{flex:0 0 auto;margin-top:1px}
+  .cases{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  .cases .lbl{font-size:11px;color:var(--muted);margin-bottom:7px}
+  .cases button{border:1px solid var(--line);background:#f7f8f9;color:var(--ink);border-radius:16px;
+    padding:5px 11px;font-size:11.5px;cursor:pointer;margin:0 5px 5px 0}
+  .cases button:hover{border-color:var(--teal)}
+
+  /* main panels (soft grey) */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .placeholder{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;color:var(--muted)}
+  .placeholder .pico{width:44px;height:44px;border:1.5px solid #c4ccd2;border-radius:12px;display:flex;
+    align-items:center;justify-content:center;margin-bottom:14px}
+  .placeholder .pt{font-size:15px;font-weight:600;color:#59636d}
+  .placeholder .ps{font-size:13px;max-width:320px;margin-top:4px}
+
+  /* score */
+  .score{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+  @media(max-width:560px){.score{grid-template-columns:1fr;justify-items:center;text-align:center}}
+  .donut{position:relative;width:150px;height:150px}
+  .donut .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .donut .num{font-size:30px;font-weight:700;line-height:1}
+  .donut .cap{font-size:10.5px;color:var(--muted);margin-top:3px}
+  .o-lab{font-size:12px;font-weight:600;letter-spacing:.3px}
+  .o-lab.fav{color:var(--teal)} .o-lab.unf{color:var(--neg)}
+  .o-head{font-size:21px;font-weight:700;margin:5px 0 8px;line-height:1.2}
+  .o-txt{font-size:12.5px;color:#6a747d;max-width:340px}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.duo{grid-template-columns:1fr}}
+  .duo .panel{margin-bottom:14px}
+
+  .arow{display:grid;grid-template-columns:52px 1fr 30px;align-items:center;gap:9px;margin:9px 0;font-size:12.5px}
+  .arow .an{color:#59636d;font-weight:600}
+  .atrack{height:9px;background:#e2e5e8;border-radius:5px;overflow:hidden}
+  .afill{height:9px;border-radius:5px;background:var(--terra)}
+  .arow .av{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .note{font-size:11px;color:var(--muted);margin-top:10px}
+
+  .crow{display:grid;grid-template-columns:60px 1fr 34px;align-items:center;gap:9px;margin:9px 0;font-size:12.5px}
+  .crow .cn{font-weight:600}
+  .ctrack{height:9px;background:#e2e5e8;border-radius:5px;position:relative}
+  .cfill{position:absolute;top:0;height:9px;border-radius:5px}
+  .crow .cv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+  .reveal-btn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:9px;
+    padding:9px 15px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .reveal-btn:hover{border-color:var(--teal)}
+  .rbox{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rcell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .rcell .rk{font-size:11px;color:var(--muted)}
+  .rcell .rv{font-size:15px;font-weight:700;margin-top:2px}
+  .verdict{grid-column:1/3;text-align:center;font-weight:700;border-radius:10px;padding:11px}
+  .verdict.ok{background:#e8f1ec;color:var(--pos)} .verdict.no{background:#f7e9ea;color:var(--neg)}
+
+  .o-seuil{font-size:11.5px;color:var(--muted);margin:-2px 0 9px}
+  .subnote{margin:10px 2px 0;font-size:11px;color:var(--muted);line-height:1.45}
+  .warn{margin-top:16px;background:var(--warnbg);border-radius:12px;padding:11px 16px;color:var(--warntext);
+    font-size:12.5px;display:flex;gap:9px;align-items:center}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <div class="ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14 2.5-7H21"/></svg>
+    </div>
+    <div>
+      <h1>KGML — Immunotherapy Response Explorer</h1>
+      <div class="sub">Analyse expérimentale d'un profil transcriptomique</div>
+    </div>
+    <div class="dots"></div>
+    <div class="pill">Prototype de recherche</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="box">
+        <h2>Patient externe</h2>
+        <label class="fld" for="sel">Patient exemple</label>
+        <select id="sel"></select>
+        <div id="kv"></div>
+        <button class="btn-dark" id="analyze" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14 2.5-7H21"/></svg>
+          Analyser le profil
+        </button>
+        <div class="cases">
+          <div class="lbl">Cas types</div>
+          <div id="cases"></div>
+        </div>
+      </div>
+      <div class="shield">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aa2aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>
+        <span>Échantillon externe jamais utilisé pour sélectionner les gènes ou régler le modèle.</span>
+      </div>
+      <div class="subnote">343 patients issus de cinq cohortes disposant des données individuelles nécessaires au simulateur. IMmotion150 reste incluse dans l'évaluation globale, mais pas dans cette démonstration patient par patient.</div>
+    </aside>
+
+    <!-- CONTENT -->
+    <section>
+      <div class="panel placeholder" id="placeholder">
+        <div class="pico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9aa2aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        </div>
+        <div class="pt">Prêt pour l'analyse</div>
+        <div class="ps">Sélectionnez un patient externe, puis lancez l'analyse du profil de 51 gènes.</div>
+      </div>
+
+      <div id="results" class="hidden">
+        <div class="panel">
+          <div class="score">
+            <div class="donut">
+              <svg width="150" height="150" viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="62" fill="none" stroke="#e2e5e8" stroke-width="13"/>
+                <circle id="ring" cx="75" cy="75" r="62" fill="none" stroke="var(--terra)" stroke-width="13"
+                  stroke-linecap="round" transform="rotate(-90 75 75)" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
+              </svg>
+              <div class="ctr"><div class="num" id="scoreNum">—</div><div class="cap">score du modèle</div></div>
+            </div>
+            <div>
+              <div class="o-lab" id="oLab">—</div>
+              <div class="o-head" id="oHead">—</div>
+              <div class="o-seuil">Classification expérimentale au seuil exploratoire de 0,50.</div>
+              <div class="o-txt">Ce résultat provient de la régression logistique guidée utilisant les 51 gènes biologiquement sélectionnés. Il ne constitue pas une probabilité clinique calibrée.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="duo">
+          <div class="panel">
+            <h2 style="margin:0 0 10px;font-size:14px">Profil biologique du patient</h2>
+            <div id="axes"></div>
+            <div class="note">Lecture descriptive des cinq axes dont proviennent les gènes ; le modèle utilise les gènes individuellement. Niveau relatif de 0 à 100 par rapport à la population de référence : 50 correspond à un niveau intermédiaire, ce n'est pas une probabilité.</div>
+          </div>
+          <div class="panel">
+            <h2 style="margin:0 0 10px;font-size:14px">Principales contributions locales</h2>
+            <div id="contrib"></div>
+            <div class="note">Contribution au score, sans interprétation causale.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 style="margin:0 0 4px;font-size:14px">Comparer à la réponse observée</h2>
+          <div class="note" style="margin:0 0 12px;font-size:12px">La vérité clinique reste masquée jusqu'à la fin de l'analyse.</div>
+          <button class="reveal-btn" id="revealBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            Révéler la réponse
+          </button>
+          <div id="reveal" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="warn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    Prototype de recherche — non destiné au diagnostic, à la prescription ou à une décision clinique.
+  </div>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const AUC = {}; D.study.cohorts.forEach(c=>AUC[c[0]]=c[3]);
+const AXNAME = {GEP:"GEP", CD8:"CD8", CYT:"CYT", TGFb:"TGF-β", Treg:"Treg"};
+const fmt2 = x => x.toFixed(2).replace('.',',');
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);
+  const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;}
+const pct = z => Math.max(1,Math.min(99,Math.round(50*(1+erf(z/Math.SQRT2)))));
+
+const sel = document.getElementById('sel'); const byCoh={};
+D.patients.forEach((p,i)=>{(byCoh[p.cohort]=byCoh[p.cohort]||[]).push(i);});
+Object.keys(byCoh).forEach(coh=>{
+  const og=document.createElement('optgroup'); og.label=coh+" — "+D.patients[byCoh[coh][0]].cancer;
+  byCoh[coh].forEach((i,k)=>{const o=document.createElement('option');o.value=i;o.textContent=coh+" — exemple "+String(k+1).padStart(3,'0');og.appendChild(o);});
+  sel.appendChild(og);
+});
+
+const findId = id => D.patients.findIndex(p=>p.id===id);
+const demos=[["Répondeur prédit","KIM-019"],["Non-répondeur prédit","KIM-044"],["Cas difficile","RIAZ-036"],["Score proche du seuil","ROSE-053"]];
+const cbox=document.getElementById('cases');
+demos.forEach(([lab,id])=>{const i=findId(id);if(i<0)return;const b=document.createElement('button');b.textContent=lab;b.onclick=()=>{sel.value=i;selectPatient();};cbox.appendChild(b);});
+
+let cur=null;
+function selectPatient(){
+  const i=parseInt(sel.value); if(isNaN(i))return; cur=D.patients[i];
+  document.getElementById('kv').innerHTML=
+    `<div class="kv"><span class="k">Cohorte</span><span class="v teal">${cur.cohort}</span></div>
+     <div class="kv"><span class="k">Cancer</span><span class="v">${cur.cancer.split(' (')[0]}</span></div>
+     <div class="kv"><span class="k">Traitement</span><span class="v">${cur.ttt.split(' (')[0]}</span></div>
+     <div class="kv"><span class="k">Entrées</span><span class="v">51 gènes</span></div>`;
+  document.getElementById('analyze').disabled=false;
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('placeholder').classList.remove('hidden');
+}
+sel.onchange=selectPatient;
+
+document.getElementById('analyze').onclick=()=>{
+  if(!cur)return;
+  const fav=cur.score>=0.5;
+  document.getElementById('scoreNum').textContent=fmt2(cur.score);
+  const C=2*Math.PI*62;
+  document.getElementById('ring').style.strokeDashoffset=C*(1-cur.score);
+  document.getElementById('ring').style.stroke = fav? 'var(--terra)' : '#c9a3a0';
+  const oLab=document.getElementById('oLab'); oLab.className='o-lab '+(fav?'fav':'unf');
+  oLab.textContent=fav?'Orientation favorable':'Orientation défavorable';
+  document.getElementById('oHead').textContent=fav?'Profil compatible avec une réponse selon le modèle':'Profil orienté vers une non-réponse selon le modèle';
+  const ab=document.getElementById('axes'); ab.innerHTML='';
+  D.axis_order.forEach(a=>{const p=pct(cur.axes[a]);
+    ab.insertAdjacentHTML('beforeend',
+      `<div class="arow"><span class="an">${AXNAME[a]}</span>
+        <span class="atrack"><span class="afill" style="width:${p}%"></span></span>
+        <span class="av">${p}</span></div>`);});
+  const all=[...cur.pos,...cur.neg].map(([g,c,z])=>({g,c,v:Math.round(c/D.contrib_max*100)}));
+  all.sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
+  const cmaxDisp=Math.max(...all.map(x=>Math.abs(x.v)),1);
+  const cb=document.getElementById('contrib'); cb.innerHTML='';
+  all.slice(0,6).forEach(({g,c,v})=>{const pos=c>0;const w=Math.abs(v)/cmaxDisp*100;
+    cb.insertAdjacentHTML('beforeend',
+      `<div class="crow"><span class="cn">${g}</span>
+        <span class="ctrack"><span class="cfill" style="width:${w}%;background:${pos?'var(--pos)':'var(--neg)'}"></span></span>
+        <span class="cv" style="color:${pos?'var(--pos)':'var(--neg)'}">${(v>0?'+':'')+v}</span></div>`);});
+  document.getElementById('reveal').classList.add('hidden');
+  document.getElementById('revealBtn').classList.remove('hidden');
+  document.getElementById('placeholder').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+};
+
+document.getElementById('revealBtn').onclick=()=>{
+  const fav=cur.score>=0.5, obs=cur.y===1, ok=cur.pred===cur.y;
+  document.getElementById('reveal').innerHTML=
+    `<div class="rbox">
+       <div class="rcell"><div class="rk">Prédiction du modèle</div><div class="rv" style="color:${fav?'var(--teal)':'var(--neg)'}">${fav?'Profil favorable':'Profil défavorable'}</div></div>
+       <div class="rcell"><div class="rk">Réponse observée</div><div class="rv" style="color:${obs?'var(--teal)':'var(--neg)'}">${obs?'Répondeur':'Non-répondeur'}</div></div>
+       <div class="verdict ${ok?'ok':'no'}">${ok?'Prédiction correcte':'Prédiction incorrecte'}</div>
+     </div>
+     <div class="note">Sur la cohorte ${cur.cohort}, le modèle guidé classe les patients avec une AUC de ${fmt2(AUC[cur.cohort])}. Une décision individuelle au seuil de 0,50 peut se tromper, notamment là où l'échelle des scores se décale. Le simulateur montre aussi ces erreurs.</div>`;
+  document.getElementById('reveal').classList.remove('hidden');
+  document.getElementById('revealBtn').classList.add('hidden');
+};
+
+sel.selectedIndex=0; selectPatient();
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KGML — Immunothérapie</title>
+<style>
+  :root{
+    --bg:#0a1120;--bg2:#0f1a2e;--panel:#111d34;--panel2:#152340;--border:#22314c;--border2:#31456a;
+    --teal:#e9c46a;--tealsoft:#f6dfa4;--tealdim:#5b4a24;--coral:#d98a6a;--coralsoft:#f0b89e;--coraldim:#5a3626;
+    --slate:#8ea6c0;--ink:#e8edf6;--mut:#8698b5;--mut2:#54668c;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Menlo",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 420px at 12% -8%,rgba(233,196,106,.10),transparent 60%),radial-gradient(760px 400px at 92% 4%,rgba(217,138,106,.07),transparent 60%);}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 20px 72px;}
+  .hdr{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:4px;}
+  .mark{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:2px;line-height:1;}.mark b{color:var(--teal);}
+  .mark .u{display:inline-block;width:54px;height:3px;background:linear-gradient(90deg,var(--teal),transparent);margin-top:9px;border-radius:2px;}
+  .tagline{font-family:var(--mono);font-size:11.5px;letter-spacing:.4px;color:var(--mut);margin-top:11px;text-transform:uppercase;}
+  .statwrap{display:flex;gap:10px;flex-wrap:wrap;}
+  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:12px;padding:10px 15px;min-width:104px;}
+  .stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;color:var(--mut);text-transform:uppercase;}
+  .stat .v{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--teal);margin-top:4px;text-shadow:0 0 20px rgba(233,196,106,.35);}
+  .hero{position:relative;margin:18px 0 6px;background:radial-gradient(600px 300px at 50% 40%,rgba(233,196,106,.05),transparent 70%),linear-gradient(180deg,var(--bg2),var(--panel));border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+  .hero .cap{position:absolute;left:22px;bottom:16px;right:22px;pointer-events:none;}
+  .hero .cap .claim{font-size:15px;color:var(--ink);max-width:640px;line-height:1.45;}.hero .cap .claim b{color:var(--teal);}
+  .hero .badge{position:absolute;top:16px;left:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--teal);border:1px solid var(--tealdim);background:rgba(91,74,36,.28);border-radius:20px;padding:5px 12px;text-transform:uppercase;}
+  .hero .frozen{position:absolute;top:16px;right:22px;font-family:var(--mono);font-size:10.5px;color:var(--mut);display:flex;align-items:center;gap:6px;}
+  .hero .frozen .d{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}.node{animation:pulse 3.4s ease-in-out infinite;}
+  nav{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 14px;}
+  nav button{background:var(--panel);border:1px solid var(--border);border-radius:10px;color:var(--mut);font-family:var(--mono);font-size:12.5px;letter-spacing:.3px;padding:9px 15px;cursor:pointer;transition:.16s;}
+  nav button:hover{color:var(--ink);border-color:var(--border2);background:var(--panel2);}
+  nav button.active{color:var(--bg);background:linear-gradient(180deg,var(--tealsoft),var(--teal));border-color:var(--teal);font-weight:700;box-shadow:0 4px 22px rgba(233,196,106,.28);}
+  .panel{display:none;}.panel.active{display:block;animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin:13px 0;}
+  .lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:4px;}
+  h2{font-size:19px;margin:0 0 3px;font-weight:650;letter-spacing:-.01em;}.lead{color:var(--mut);font-size:13.5px;margin:0 0 15px;}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:13px 0;}
+  .tile{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:15px 17px;}
+  .tile .v{font-family:var(--mono);font-size:25px;font-weight:700;color:var(--teal);text-shadow:0 0 16px rgba(233,196,106,.3);}
+  .tile .l{font-size:11.5px;color:var(--mut);margin-top:5px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);}
+  th{font-family:var(--mono);color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.06em;}
+  .barrow{display:grid;grid-template-columns:132px 1fr 100px;align-items:center;gap:12px;margin:9px 0;font-size:13px;}.barrow .nm{font-weight:600;}
+  .track{position:relative;height:24px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;overflow:hidden;}
+  .fill{position:absolute;top:0;height:100%;}.barrow .val{font-family:var(--mono);text-align:right;font-size:12px;color:var(--mut);}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:12px;}
+  .ldot{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle;margin-right:5px;}
+  .note{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:9px;padding:12px 15px;font-size:13px;margin:13px 0;}
+  .axis{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:9px;padding:12px 15px;margin:10px 0;}
+  .axis.brake{border-left-color:var(--coral);}.axis.free{border-left-color:var(--slate);}
+  .axis h4{margin:0 0 3px;font-size:14.5px;}.axis .src{font-size:11.5px;color:var(--mut);font-style:italic;}
+  .genes{font-family:var(--mono);font-size:11px;color:var(--tealsoft);margin-top:6px;line-height:1.75;}
+  .axis.brake .genes{color:var(--coralsoft);}.axis.free .genes{color:var(--slate);}
+  .tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-left:7px;}
+  .tag.rep{background:var(--tealdim);color:var(--tealsoft);border:1px solid var(--teal);}.tag.cur{background:transparent;color:var(--mut);border:1px solid var(--mut2);}
+  svg{max-width:100%;height:auto;display:block;}.foot{margin-top:24px;font-family:var(--mono);font-size:11px;color:var(--mut2);text-align:center;letter-spacing:.3px;}
+  @media(max-width:560px){.barrow{grid-template-columns:98px 1fr 82px;gap:8px}.mark{font-size:24px}}
+</style></head><body>
+<div class="wrap">
+  <div class="hdr">
+    <div><div class="mark">K<b>GML</b><div class="u"></div></div>
+      <div class="tagline">Knowledge-Guided Machine Learning · réponse à l'immunothérapie</div></div>
+    <div class="statwrap">
+      <div class="stat"><div class="k">ΔAUC externe</div><div class="v" id="s-delta">—</div></div>
+      <div class="stat"><div class="k">Cohortes</div><div class="v" id="s-pos">—</div></div>
+      <div class="stat"><div class="k">p-value</div><div class="v" id="s-p">—</div></div></div>
+  </div>
+  <div class="hero">
+    <div class="badge">Le guide · 51 gènes</div>
+    <div class="frozen"><span class="d"></span><span id="srcind">chargement…</span></div>
+    <div id="constellation"></div>
+    <div class="cap"><div class="claim">Ancrer le choix des gènes dans la <b>biologie</b> rend un modèle de réponse à l'immunothérapie <b>plus transférable</b> à de nouveaux patients.</div></div>
+  </div>
+  <nav id="nav"></nav>
+  <section class="panel active" data-p="0">
+    <div class="card"><div class="lab">Résultat principal · transfert externe</div>
+      <h2>Le panel guidé bat le panel aveugle sur de nouveaux patients</h2>
+      <p class="lead">Guided vs Blind, sur 6 cohortes jamais vues.</p>
+      <div id="mainBars"></div><div class="note" id="mainNote"></div></div>
+    <div class="card"><div class="lab">La chaîne de preuve</div>
+      <table><tr><th>Étape</th><th>Ce qu'elle verrouille</th></tr>
+      <tr><td>Blind vs Guided</td><td>une seule variable change : le choix des gènes</td></tr>
+      <tr><td>Modèle gelé → 6 cohortes</td><td>transfert réel à de nouveaux patients</td></tr>
+      <tr><td>100 panels aléatoires</td><td>c'est la biologie, pas la réduction de dimension</td></tr>
+      <tr><td>6 modèles + TabPFN</td><td>dépendance au modèle, non restreinte au linéaire</td></tr></table></div>
+  </section>
+  <section class="panel" data-p="1"><div class="card"><div class="lab">Résultat par cohorte externe</div>
+    <h2>AUC guidé vs aveugle · 6 cohortes</h2><p class="lead">0,50 = hasard.</p><div id="cohortChart"></div>
+    <div class="legend"><span><span class="ldot" style="background:var(--teal)"></span>Guided</span><span><span class="ldot" style="background:var(--coral)"></span>Blind</span></div>
+    <div class="note">Sur Liu et Riaz (mélanome), le Guided passe sous 0,50 → généralisation agrégée, pas fiabilité clinique par patient.</div></div></section>
+  <section class="panel" data-p="2">
+    <div class="card"><div class="lab">Le gain dépend du modèle</div><h2>ΔAUC externe par modèle</h2>
+      <p class="lead">BH sur 5 modèles réglés ; TabPFN (★) évalué séparément.</p><div id="modelChart"></div>
+      <div class="note">Linéaires régularisés + TabPFN profitent du guidage ; les arbres non.</div></div>
+    <div class="card"><div class="lab">Pourquoi les arbres n'en profitent pas</div><h2>AUC moyenne · Blind → Guided</h2>
+      <div id="treeChart"></div><div class="note">Les arbres partent déjà haut sur le Blind → plus de marge. Les linéaires bondissent.</div></div>
+  </section>
+  <section class="panel" data-p="3"><div class="card"><div class="lab">Le contrôle décisif</div>
+    <h2>100 panels aléatoires vs le panel biologique</h2><p class="lead">51 gènes au hasard, 100 fois.</p>
+    <div id="randomChart"></div><div class="tiles" id="randTiles" style="margin-top:14px"></div>
+    <div class="note">Le gain vient du contenu biologique, pas du simple fait d'utiliser 51 gènes.</div></div></section>
+  <section class="panel" data-p="4"><div class="card"><div class="lab">Le guide en détail</div>
+    <h2>51 gènes · 5 axes immunitaires</h2><p class="lead" id="genesLead"></p><div id="axes"></div>
+    <div class="note"><span class="tag rep">reproduite</span> signature publiée reprise telle quelle · <span class="tag cur">curée</span> panel assemblé de marqueurs canoniques · ↑ favorise ↓ défavorise ≈ libre</div></div></section>
+  <section class="panel" data-p="5">
+    <div class="card"><div class="lab">Local vs nouveaux patients</div><h2>« À la maison » vs « ailleurs »</h2>
+      <p class="lead">IMvigor210 (local) vs 6 cohortes (externe).</p><div id="localChart"></div>
+      <div class="note"><b>À la maison, tout le monde est bon.</b> Ailleurs, les arbres <b style="color:var(--coral)">s'effondrent</b>, les linéaires <b style="color:var(--teal)">tiennent</b>.</div></div>
+    <div class="card"><div class="lab">La trajectoire</div><h2>Où ce principe peut mener</h2>
+      <p class="lead">Sans prétendre l'avoir déjà réalisé.</p><div id="traj"></div></div>
+  </section>
+  <div class="foot" id="foot">SOURCES GELÉES — API /api/summary (lecture seule)</div>
+</div>
+<script>
+const TABS=["Vue d'ensemble","Par cohorte","Par modèle","Contrôle aléatoire","Les 51 gènes","Local vs externe"];
+const FALLBACK={
+ main:{delta:0.161,lo:0.056,hi:0.266,p:0.0027,I2:59,pos:5,auc_guided:0.643,auc_blind:0.481},
+ cohorts:[{cohort:"Kim",cancer:"gastrique",n:45,auc_guided:0.831,auc_blind:0.49},{cohort:"Gide",cancer:"mélanome",n:41,auc_guided:0.801,auc_blind:0.474},{cohort:"IMmotion150",cancer:"rein",n:165,auc_guided:0.656,auc_blind:0.478},{cohort:"Rose",cancer:"vessie",n:89,auc_guided:0.656,auc_blind:0.512},{cohort:"Liu",cancer:"mélanome",n:119,auc_guided:0.486,auc_blind:0.384},{cohort:"Riaz",cancer:"mélanome",n:49,auc_guided:0.431,auc_blind:0.549}],
+ models:[{model:"ElasticNet",delta:0.176,lo:0.052,hi:0.299,q_BH:0.014,sig:true,star:false},{model:"TabPFN",delta:0.166,lo:0.033,hi:0.299,p:0.0143,sig:true,star:true},{model:"LogReg",delta:0.164,lo:0.062,hi:0.267,q_BH:0.008,sig:true,star:false},{model:"MLP",delta:0.107,lo:0.005,hi:0.209,q_BH:0.067,sig:false,star:false},{model:"RandomForest",delta:0,lo:-0.136,hi:0.137,q_BH:0.997,sig:false,star:false},{model:"XGBoost",delta:-0.002,lo:-0.173,hi:0.17,q_BH:0.997,sig:false,star:false}],
+ random:{values:[0.0944,0.0415,0.0515,0.0206,0.0333,0.0758,0.022,0.0422,0.0704,0.0699,-0.014,0.0323,0.0406,0.0139,-0.009,0.0876,0.0702,0.0109,-0.0346,0.0525,0.0739,0.0582,0.05,0.0106,0.0414,-0.0623,-0.0031,0.0298,0.0377,-0.0067,0.0674,0.0263,0.0226,0.0979,0.0331,-0.0118,0.0213,0.0419,0.0653,0.0885,-0.0053,0.0086,-0.0334,0.0435,-0.0271,0.0687,0.0078,0.0945,0.0514,-0.0049,0.0116,0.0729,0.1002,0.0401,0.0687,-0.0148,0.0245,-0.0014,0.0777,0.0266,0.0109,0.0604,0.0627,0.107,0.0863,0.0433,0.0189,0.0522,0.0333,0.0217,0.0027,0.0103,0.0134,0.0455,0.1012,0.0674,0.1115,0.0303,0.0996,0.0608,0.0412,0.0728,0.0553,-0.0365,0.0978,0.0355,0.0573,0.0571,0.0679,-0.0903,0.0712,0.0297,-0.0059,0.038,0.0775,0.0556,0.095,0.0832,0.0691,0.0367],mean:0.04,min:-0.09,max:0.112,biological:0.162,p_empirical:0.0099,n_random_ge_bio:0},
+ baseline:[{model:"LogReg",auc_blind:0.502,auc_guided:0.635,is_tree:false},{model:"ElasticNet",auc_blind:0.475,auc_guided:0.612,is_tree:false},{model:"MLP",auc_blind:0.498,auc_guided:0.603,is_tree:false},{model:"RandomForest",auc_blind:0.558,auc_guided:0.529,is_tree:true},{model:"XGBoost",auc_blind:0.537,auc_guided:0.594,is_tree:true}],
+ local:[{model:"Random Forest",local:0.699,external:0.529,collapses:true},{model:"Modèle linéaire",local:0.69,external:0.635,collapses:false}],
+ genes:{unique_genes:51,shared:["CD8A","GZMA"],occurrences:53,axes:[
+  {axis:"GEP",n_genes:18,direction:"up",role:"favorise",status:"reproduite",source:"Ayers 2017",mechanism:"tumeur inflammée, infiltrée en LT",genes:["CCL5","CD27","CD274","CD276","CD8A","CMKLR1","CXCL9","CXCR6","HLA-DQA1","HLA-DRB1","HLA-E","IDO1","LAG3","NKG7","PDCD1LG2","PSMB10","STAT1","TIGIT"]},
+  {axis:"CD8",n_genes:8,direction:"up",role:"favorise",status:"curee",source:"Mariathasan 2018",mechanism:"lymphocytes T CD8 effecteurs",genes:["CD8A","CD8B","GZMA","GZMB","GZMK","IFNG","EOMES","TBX21"]},
+  {axis:"CYT",n_genes:2,direction:"up",role:"favorise",status:"reproduite",source:"Rooney 2015",mechanism:"activité cytolytique",genes:["GZMA","PRF1"]},
+  {axis:"TGF-b",n_genes:19,direction:"down",role:"défavorise",status:"curee",source:"Mariathasan 2018",mechanism:"exclusion immunitaire (stroma fibreux)",genes:["TGFB1","TGFBR2","ACTA2","ACTG2","ADAM12","COMP","FBN1","FN1","GREM1","SPARC","TAGLN","THBS2","VCAN","COL4A1","COL5A1","COL5A2","COL6A2","COL6A3","COL8A1"]},
+  {axis:"Treg",n_genes:6,direction:"free",role:"libre",status:"curee",source:"Sakaguchi 2008",mechanism:"lymphocytes T régulateurs",genes:["FOXP3","IL2RA","CTLA4","IKZF2","TNFRSF18","TNFRSF4"]}]}
+};
+const cs=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(3).replace(".",",");
+const c2=x=>x.toFixed(2).replace(".",",");
+const disp=a=>a.replace("TGF-b","TGF-β");
+const nav=document.getElementById("nav");
+TABS.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;if(i===0)b.className="active";
+ b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelector(`.panel[data-p="${i}"]`).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});};nav.appendChild(b);});
+
+function draw(D){
+ const teal=cs('--teal'),coral=cs('--coral'),slate=cs('--slate');
+ // header
+ document.getElementById("s-delta").textContent=fmt(D.main.delta);
+ document.getElementById("s-pos").textContent=D.main.pos+"/6";
+ document.getElementById("s-p").textContent=D.main.p.toFixed(3).replace(".",",");
+ // constellation
+ (function(){let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+  const W=1120,H=440,cx=560,cy=224;
+  const POS={"GEP":{x:265,y:135,col:teal},"CD8":{x:150,y:250,col:teal},"CYT":{x:255,y:352,col:teal},"TGF-b":{x:905,y:140,col:coral},"Treg":{x:935,y:320,col:slate}};
+  const roleTxt={up:"favorise",down:"freine",free:"neutre"};
+  let s=`<svg viewBox="0 0 ${W} ${H}"><defs><radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="${teal}" stop-opacity=".9"/><stop offset="100%" stop-color="${teal}" stop-opacity="0"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  s+=`<line x1="${cx}" y1="26" x2="${cx}" y2="${H-40}" stroke="${cs('--border2')}" stroke-dasharray="2 6" opacity=".6"/>`;
+  s+=`<text x="${cx-16}" y="40" text-anchor="end" font-family="${cs('--mono')}" font-size="10.5" letter-spacing="2" fill="${teal}" opacity=".8">FAVORISE ◄</text>`;
+  s+=`<text x="${cx+16}" y="40" text-anchor="start" font-family="${cs('--mono')}" font-size="10.5" letter-spacing="2" fill="${coral}" opacity=".8">► FREINE</text>`;
+  let nodes="";
+  D.genes.axes.forEach(a=>{const p=POS[a.axis]||POS["GEP"];
+   s+=`<line x1="${p.x}" y1="${p.y}" x2="${cx}" y2="${cy}" stroke="${p.col}" stroke-width="1" opacity=".16"/>`;
+   s+=`<text x="${p.x}" y="${p.y-58}" text-anchor="middle" font-family="${cs('--mono')}" font-size="13" font-weight="700" fill="${p.col}">${disp(a.axis)}</text>`;
+   s+=`<text x="${p.x}" y="${p.y-44}" text-anchor="middle" font-family="${cs('--mono')}" font-size="9.5" fill="${cs('--mut')}">${a.n_genes} gènes · ${roleTxt[a.direction]}</text>`;
+   for(let i=0;i<a.n_genes;i++){const ang=rnd()*6.283,r=8+rnd()*42;const nx=p.x+Math.cos(ang)*r,ny=p.y+Math.sin(ang)*r*0.7;const rad=(1.5+rnd()*1.8).toFixed(1);const dly=(rnd()*3.2).toFixed(2);
+    nodes+=`<circle class="node" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${rad}" fill="${p.col}" style="animation-delay:${dly}s" filter="url(#glow)"/>`;}});
+  s+=nodes;
+  s+=`<circle cx="${cx}" cy="${cy}" r="46" fill="url(#core)" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="30" fill="${cs('--panel')}" stroke="${teal}" stroke-width="1.5"/>`;
+  s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="${cs('--mono')}" font-size="15" font-weight="700" fill="${teal}">51</text>`;
+  s+=`<text x="${cx}" y="${cy+13}" text-anchor="middle" font-family="${cs('--mono')}" font-size="8.5" fill="${cs('--mut')}">GÈNES → MODÈLE</text></svg>`;
+  document.getElementById("constellation").innerHTML=s;})();
+ // main bars
+ document.getElementById("mainBars").innerHTML=
+  `<div class="barrow"><span class="nm">Guided</span><div class="track"><div class="fill" style="background:linear-gradient(90deg,var(--tealdim),var(--teal));width:${D.main.auc_guided*100}%;box-shadow:0 0 24px rgba(233,196,106,.4)"></div></div><span class="val" style="color:var(--teal)">${c2(D.main.auc_guided)}</span></div>
+   <div class="barrow"><span class="nm">Blind</span><div class="track"><div class="fill" style="background:linear-gradient(90deg,var(--coraldim),var(--coral));width:${D.main.auc_blind*100}%"></div></div><span class="val" style="color:var(--coral)">${c2(D.main.auc_blind)}</span></div>`;
+ document.getElementById("mainNote").innerHTML=`IC 95 % [${fmt(D.main.lo)} ; ${fmt(D.main.hi)}] · I² = ${Math.round(D.main.I2)} % · méta-analyse à effets aléatoires sur bootstrap apparié.`;
+ // cohortes
+ (function(){const C=D.cohorts;const W=680,rh=46,pad=128,top=10,H=top+C.length*rh+14;const sc=x=>pad+x*(W-pad-56);let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  s+=`<line x1="${sc(.5)}" y1="${top-4}" x2="${sc(.5)}" y2="${H-8}" stroke="${cs('--mut2')}" stroke-dasharray="3 3"/><text x="${sc(.5)}" y="${H-1}" font-size="9" fill="${cs('--mut')}" text-anchor="middle" font-family="${cs('--mono')}">0,50</text>`;
+  C.forEach((c,i)=>{const y=top+i*rh;s+=`<text x="4" y="${y+18}" font-size="13" font-weight="700" fill="${cs('--ink')}">${c.cohort}</text><text x="4" y="${y+32}" font-size="9.5" fill="${cs('--mut')}" font-family="${cs('--mono')}">${c.cancer} · n=${c.n}</text>`;
+   s+=`<rect x="${pad}" y="${y+4}" width="${sc(c.auc_guided)-pad}" height="14" rx="4" fill="${teal}"/><text x="${sc(c.auc_guided)+6}" y="${y+15}" font-size="10.5" fill="${teal}" font-family="${cs('--mono')}">${c2(c.auc_guided)}</text>`;
+   s+=`<rect x="${pad}" y="${y+22}" width="${sc(c.auc_blind)-pad}" height="14" rx="4" fill="${coral}" opacity=".85"/><text x="${sc(c.auc_blind)+6}" y="${y+33}" font-size="10.5" fill="${coral}" font-family="${cs('--mono')}">${c2(c.auc_blind)}</text>`;});
+  document.getElementById("cohortChart").innerHTML=s+`</svg>`;})();
+ // modèles
+ (function(){const M=D.models;const W=680,rh=42,padL=114,padR=26,top=14,H=top+M.length*rh+22;const lo=-.2,hi=.32,sc=x=>padL+(x-lo)/(hi-lo)*(W-padL-padR);let s=`<svg viewBox="0 0 ${W} ${H}"><defs><filter id="g2"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  s+=`<line x1="${sc(0)}" y1="${top-6}" x2="${sc(0)}" y2="${H-18}" stroke="${cs('--border2')}"/>`;
+  [-.1,0,.1,.2,.3].forEach(t=>{s+=`<text x="${sc(t)}" y="${H-3}" font-size="9" fill="${cs('--mut')}" text-anchor="middle" font-family="${cs('--mono')}">${(t>=0?'+':'−')+Math.abs(t).toFixed(1).replace('.',',')}</text>`;});
+  M.forEach((m,i)=>{const y=top+i*rh+rh/2;const col=m.sig?teal:cs('--mut');const lab=m.q_BH!=null?('q='+m.q_BH.toFixed(3).replace('.',',')):(m.p!=null?('p='+m.p.toFixed(3).replace('.',',')):'ns');
+   s+=`<text x="4" y="${y+4}" font-size="13" font-weight="${m.sig?700:500}" fill="${m.star?teal:cs('--ink')}">${m.model}${m.star?' ★':''}</text>`;
+   s+=`<line x1="${sc(m.lo)}" y1="${y}" x2="${sc(m.hi)}" y2="${y}" stroke="${col}" stroke-width="${m.sig?3:2}" stroke-linecap="round" opacity="${m.sig?.95:.5}"/>`;
+   s+=`<circle cx="${sc(m.delta)}" cy="${y}" r="${m.sig?6:4.5}" fill="${col}"${m.sig?' filter="url(#g2)"':''}/>`;
+   s+=`<text x="${sc(hi)}" y="${y+4}" font-size="11" text-anchor="end" font-family="${cs('--mono')}" fill="${col}" font-weight="${m.sig?700:400}">${fmt(m.delta)} ${lab}</text>`;});
+  document.getElementById("modelChart").innerHTML=s+`</svg>`;})();
+ // arbres
+ (function(){const T=D.baseline;const pc=x=>Math.max(2,(x-.45)/.25*100);
+  document.getElementById("treeChart").innerHTML=T.map(t=>{const bl=pc(t.auc_blind),gu=pc(t.auc_guided);const col=t.is_tree?coral:teal;
+   return `<div class="barrow"><span class="nm">${t.model}</span><div class="track" style="height:26px"><div class="fill" style="left:${Math.min(bl,gu)}%;width:${Math.abs(gu-bl)}%;background:${col};opacity:.26"></div><div class="fill" style="left:${bl-.6}%;width:1.6%;background:${coral}"></div><div class="fill" style="left:${gu-.6}%;width:1.6%;background:${col}"></div></div><span class="val">${c2(t.auc_blind)}→${c2(t.auc_guided)}</span></div>`;}).join("")
+   +`<div class="legend"><span><span class="ldot" style="background:var(--coral)"></span>Blind</span><span><span class="ldot" style="background:var(--teal)"></span>Guided (linéaire)</span><span><span class="ldot" style="background:var(--coral)"></span>Guided (arbre)</span></div>`;})();
+ // random
+ (function(){const R=D.random;const W=680,H=224,padB=28,top=16,bins=18,lo=-.10,hi=.17,padL=8;const counts=new Array(bins).fill(0);
+  R.values.forEach(x=>{let b=Math.floor((Math.min(Math.max(x,lo),hi-.001)-lo)/(hi-lo)*bins);b=Math.max(0,Math.min(bins-1,b));counts[b]++;});
+  const maxc=Math.max(...counts),bw=(W-padL-8)/bins,sx=x=>padL+(x-lo)/(hi-lo)*(W-padL-8);let s=`<svg viewBox="0 0 ${W} ${H}"><defs><filter id="g3"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  counts.forEach((c,i)=>{const h=(c/maxc)*(H-top-padB),x=padL+i*bw;s+=`<rect x="${x+1}" y="${H-padB-h}" width="${bw-2}" height="${h}" rx="2.5" fill="${coral}" opacity=".5"/>`;});
+  [-.1,0,.05,.1,.15].forEach(t=>{s+=`<text x="${sx(t)}" y="${H-9}" font-size="9" fill="${cs('--mut')}" text-anchor="middle" font-family="${cs('--mono')}">${(t>=0?'+':'−')+Math.abs(t).toFixed(2).replace('.',',')}</text>`;});
+  s+=`<text x="${sx(R.mean)}" y="${top+2}" font-size="9.5" fill="${cs('--mut')}" text-anchor="middle" font-family="${cs('--mono')}">${R.values.length} panels aléatoires</text>`;
+  s+=`<line x1="${sx(R.biological)}" y1="${top-6}" x2="${sx(R.biological)}" y2="${H-padB}" stroke="${teal}" stroke-width="2.5"/><circle cx="${sx(R.biological)}" cy="${top-6}" r="4.5" fill="${teal}" filter="url(#g3)"/>`;
+  s+=`<text x="${sx(R.biological)-9}" y="${top-1}" font-size="11" fill="${teal}" text-anchor="end" font-weight="700" font-family="${cs('--mono')}">biologie ${fmt(R.biological)}</text>`;
+  document.getElementById("randomChart").innerHTML=s+`</svg>`;
+  document.getElementById("randTiles").innerHTML=`<div class="tile"><div class="v">${R.n_random_ge_bio}/${R.values.length}</div><div class="l">aléatoires ≥ biologie</div></div><div class="tile"><div class="v">${fmt(R.biological)}</div><div class="l">panel biologique</div></div><div class="tile"><div class="v">${fmt(R.mean)}</div><div class="l">moyenne aléatoire (max ${fmt(R.max)})</div></div><div class="tile"><div class="v">${R.p_empirical.toFixed(4).replace('.',',')}</div><div class="l">p empirique</div></div>`;})();
+ // gènes
+ (function(){const G=D.genes;const sym={up:"↑",down:"↓",free:"≈"};
+  document.getElementById("genesLead").textContent=`${G.occurrences} occurrences − ${G.shared.length} gènes partagés (${G.shared.join(", ")}) = ${G.unique_genes} uniques. Fixés avant tout accès aux étiquettes.`;
+  const el=document.getElementById("axes");el.innerHTML="";
+  G.axes.forEach(a=>{const cls=a.direction==="down"?"brake":a.direction==="free"?"free":"";const tag=a.status==="reproduite"?`<span class="tag rep">reproduite</span>`:`<span class="tag cur">curée</span>`;
+   const d=document.createElement("div");d.className="axis "+cls;
+   d.innerHTML=`<h4>${sym[a.direction]} ${disp(a.axis)} · ${a.n_genes} gènes ${tag}</h4><div class="src">${a.mechanism} — ${a.source} · ${a.role}</div><div class="genes">${a.genes.join(" ")}</div>`;el.appendChild(d);});})();
+ // local
+ (function(){const L=D.local;const el=document.getElementById("localChart");el.innerHTML="";
+  L.forEach(m=>{const w=document.createElement("div");w.style.margin="12px 0";const mk=(lab,v,col)=>{const p=Math.max(3,(v-.40)/.35*100);return `<div class="barrow"><span class="nm" style="font-size:12px">${lab}</span><div class="track"><div class="fill" style="left:0;width:${p}%;background:${col}"></div></div><span class="val" style="color:${col}">${c2(v)}</span></div>`;};
+   w.innerHTML=`<div style="font-family:var(--mono);font-weight:700;margin-bottom:6px">${m.model}</div>`+mk("Local (maison)",m.local,teal)+mk("Externe (ailleurs)",m.external,m.collapses?coral:teal);el.appendChild(w);});})();
+ // trajectoire
+ (function(){const steps=[["Aujourd'hui","Knowledge-guided transcriptomics","ton PFE — prouvé"],["Demain","Knowledge-guided multimodal","+ génomique · imagerie · clinique"],["À terme","Jumeau numérique dynamique","prédiction mise à jour par patient"]];
+  let s=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch">`;steps.forEach((st,i)=>{s+=`<div style="flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:15px"><div style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--teal)">${st[0]}</div><div style="font-weight:700;margin:5px 0;font-size:14px">${st[1]}</div><div style="font-size:12px;color:var(--mut)">${st[2]}</div></div>`;if(i<2)s+=`<div style="display:flex;align-items:center;color:var(--teal);font-size:20px">→</div>`;});
+  document.getElementById("traj").innerHTML=s+`</div>`;})();
+}
+(async()=>{try{const r=await fetch("/api/summary",{cache:"no-store"});if(!r.ok)throw 0;const D=await r.json();
+  document.getElementById("srcind").textContent="live — API";document.getElementById("foot").textContent="SOURCES GELÉES — servies en direct par l'API FastAPI (/api/summary)";draw(D);
+ }catch(e){document.getElementById("srcind").textContent="repli intégré";draw(FALLBACK);}})();
+</script></body></html>

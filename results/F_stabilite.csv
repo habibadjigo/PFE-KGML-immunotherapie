@@ -1,0 +1,5 @@
+espace,k,jaccard,genes_distincts,genes_sup_50
+transcriptome entier (~25816 candidats),51,0.046,1674,1
+prior guide (51 candidats),5,0.447,28,5
+prior guide (51 candidats),10,0.407,48,7
+prior guide (51 candidats),25,0.469,51,21

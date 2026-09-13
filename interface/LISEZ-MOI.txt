@@ -1,0 +1,52 @@
+INTERFACE — SIMULATEUR DE REPONSE A L'IMMUNOTHERAPIE
+====================================================
+
+CE QUE C'EST
+  Une page web autonome qui simule l'usage du modele : on choisit un patient
+  d'une cohorte externe (jamais vu a l'entrainement), on lance l'analyse, et
+  le modele guide affiche un score, le profil biologique du patient, les
+  genes qui ont oriente le score, puis la comparaison avec la reponse reelle.
+
+  Page HTML + CSS + JavaScript, sans serveur ni framework d'interface.
+  Le calcul (chargement du modele, application aux patients, contributions)
+  est realise en amont, en Python, par construire_simulateur.py. Les resultats
+  sont ecrits dans la page sous forme de donnees JSON ; la page se limite a les
+  afficher. Elle s'ouvre par double-clic, sans installation, et chaque valeur
+  affichee est reproductible a partir du modele.
+
+FICHIERS
+  Simulateur_KGML.html
+    L'interface prete a l'emploi (donnees deja embarquees). Ouvrir dans un
+    navigateur (double-clic). C'est le seul fichier necessaire a la demo.
+
+  construire_simulateur.py
+    Le script qui FABRIQUE l'interface a partir du modele gele :
+      1. charge model/model_guided_logreg.pkl (Pipeline scikit-learn :
+         StandardScaler + LogisticRegression, C=0,01, classes ponderees) ;
+      2. l'applique aux 5 cohortes externes (Rose, Kim, Liu, Gide, Riaz) ;
+      3. calcule pour chaque patient le score, le profil des 5 axes, et la
+         contribution locale de chaque gene (decomposition exacte du logit) ;
+      4. injecte le tout dans le gabarit et ecrit Simulateur_KGML.html.
+    Lancer depuis la racine du projet :  python interface/construire_simulateur.py
+
+  Simulateur_KGML_template.html
+    Le gabarit (structure + style) avec un emplacement __DATA__ que le script
+    remplit. On modifie l'apparence ici, puis on relance le script.
+
+COMMENT LE MODELE EST INTEGRE
+  Le modele n'est pas re-entraine par l'interface : il est charge depuis le
+  fichier .pkl gele. Pour un patient, on standardise ses 51 genes avec la
+  meme mise a l'echelle que l'entrainement, puis predict_proba donne le score.
+  La contribution d'un gene = coefficient appris x valeur standardisee du gene :
+  pour une regression logistique, la somme de ces contributions (plus la
+  constante) redonne exactement le logit du score. L'explication locale est
+  donc exacte, pas approximee.
+
+A RETENIR
+  Le score est un score brut, non calibre pour un usage clinique. L'orientation
+  favorable / defavorable est fixee au seuil 0,50. Prototype de recherche
+  uniquement, non destine au diagnostic ou a la decision clinique.
+
+KGML_API/  (optionnel, avance)
+  Version serveur du meme modele (FastAPI + Docker), si un jour on veut exposer
+  une vraie API de prediction. Non necessaire pour la demo.

@@ -1,0 +1,3 @@
+Fichiers de résultats historiques (protocoles antérieurs ou runs TabPFN à 5 cohortes /
+config V6). Conservés pour provenance uniquement. Les chiffres qui font foi sont dans
+results/MASTER_RESULTS_FINAL.csv et results/VERIF_tabpfn_6cohortes.csv.

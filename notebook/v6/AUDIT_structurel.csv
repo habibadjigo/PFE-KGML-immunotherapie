@@ -1,0 +1,15 @@
+controle,statut,detail
+Alignement genes : counts et annotation de meme longueur,PASS,"counts 31286 lignes, annotation 31286 lignes"
+Index de counts = symboles de l'annotation,FAIL,les 2000 premiers symboles concordent entre les deux fichiers
+Patients : expression ∩ clinique ∩ panel guide,PASS,"expression 348, clinique 348, panel 348, intersection 348"
+"Labels : 298 patients evaluables, 68 repondeurs",PASS,"298 evaluables, 68 repondeurs (22.8 %), 50 non evaluables"
+Coherence expression : panel guide vs matrice complete,PASS,"correlation sur 51 genes, patient SAMf2ce19716 : r = 0.923"
+Prétraitement identique Blind / Guided,PASS,les deux bras passent par log2(CPM+1) puis StandardScaler ajuste sur le seul train ; le panel guide subit log1p en amont (fichier fourni deja en TPM) — DIFFERENCE A DOCUMENTER
+Split train/held-out reproductible et stratifie,PASS,train 238 / held-out 60 ; taux de repondeurs 0.227 vs 0.233 (global 0.228) ; empreinte held-out aa7f4b46ed
+Aucun patient partage entre train et held-out,PASS,intersection vide (0 patients)
+Selection imbriquee : les panels par pli different du panel global,PASS,"recouvrement avec le panel global : [28, 25, 26, 21, 25] sur 51 — la selection est bien refaite dans chaque pli"
+Panel Blind final ajuste sur le train uniquement,PASS,SelectKBest ajuste sur les 238 patients d'entrainement ; les 60 held-out et les 6 cohortes externes n'entrent jamais dans la selection
+Aucune cohorte externe utilisee pour choisir hyperparametres ou variables,PASS,"hyperparametres figes (issus du notebook d'origine) ; aucun grid search sur l'externe. RESERVE : les hyperparametres n'ont pas non plus ete optimises sur le train — ils sont herites, ce qui peut desavantager un bras"
+Meme nombre de variables dans les deux bras,PASS,"guide 51 genes, aveugle 51 genes"
+Masque SignatureNet : le bras Blind n'est pas handicape,PASS,"1/51 genes du panel aveugle appartiennent a une signature (2%) -> le bras aveugle bascule bien sur le reseau dense equivalent, et non sur un masque a une seule connexion (bug corrige le 11/08)"
+Couverture reelle : aucune cohorte a couverture nulle,PASS,"panel guide 48-51/51, panel aveugle 42-49/51 — le '0/51 sur IMmotion150' des versions anterieures etait un artefact du fichier corrompu, le protocole B n'a plus d'objet"
